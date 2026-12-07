@@ -1,0 +1,23 @@
+{
+  "name": "bvslackbot",
+  "version": "0.1.0",
+  "description": "Slack app for running STAR Voting polls on BetterVoting",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/index.ts",
+    "keygen": "node scripts/keygen.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test 'test/*.test.ts'",
+    "test:local-stack": "node test/local-stack.ts"
+  },
+  "dependencies": {
+    "@slack/bolt": "^5.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  }
+}

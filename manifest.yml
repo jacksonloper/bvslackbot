@@ -1,0 +1,29 @@
+# Hosted app: replace YOUR-HOST with the public HTTPS host the bot runs on.
+display_information:
+  name: STAR Poll
+  description: STAR Voting polls, counted by BetterVoting
+features:
+  bot_user:
+    display_name: STAR Poll
+    always_online: true
+  slash_commands:
+    - command: /starpoll
+      description: Start a STAR Voting poll
+      usage_hint: "[question]"
+      should_escape: false
+      url: https://YOUR-HOST/slack/events
+oauth_config:
+  redirect_urls:
+    - https://YOUR-HOST/slack/oauth_redirect
+  scopes:
+    bot:
+      - commands
+      - chat:write
+      - chat:write.public
+settings:
+  interactivity:
+    is_enabled: true
+    request_url: https://YOUR-HOST/slack/events
+  org_deploy_enabled: false
+  socket_mode_enabled: false
+  token_rotation_enabled: false
